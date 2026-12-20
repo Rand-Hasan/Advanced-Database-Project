@@ -1,0 +1,7 @@
+CREATE USER homeworku
+IDENTIFIED BY Homework123
+DEFAULT TABLESPACE homeworkts
+QUOTA 100M ON homeworkts
+PROFILE homeworkpf;
+
+GRANT CREATE SESSION, CREATE TABLE TO homeworku;
