@@ -16,6 +16,7 @@ CREATE OR REPLACE TRIGGER trg_branch_bi
     BEGIN
         SELECT seq_branch_id.NEXTVAL INTO :NEW.branch_id FROM dual;
 END;
+/
 
 CREATE TABLE employee (
     employee_id  NUMBER NOT NULL ,
@@ -36,6 +37,7 @@ CREATE OR REPLACE TRIGGER trg_employee_id
     BEGIN
         SELECT seq_employee_id.NEXTVAL INTO :NEW.employee_id FROM dual;
 END;
+/
 
 CREATE TABLE customer ( 
     customer_id    NUMBER NOT NULL, 
@@ -57,6 +59,7 @@ CREATE OR REPLACE TRIGGER trg_customer_id
     BEGIN
         SELECT seq_customer_id.NEXTVAL INTO :NEW.customer_id FROM dual;
 END;
+/
 
 CREATE TABLE external_customer ( 
     ecustomer_id   NUMBER  NOT NULL,  
@@ -77,6 +80,7 @@ CREATE OR REPLACE TRIGGER trg_ecustomer_id
     BEGIN
         SELECT seq_ecustomer_id.NEXTVAL INTO :NEW.ecustomer_id FROM dual;
 END;
+/
 
 CREATE TABLE account (  
     account_id     NUMBER  NOT NULL , 
@@ -100,7 +104,7 @@ CREATE OR REPLACE TRIGGER trg_account_id
     BEGIN
         SELECT seq_account_id.NEXTVAL INTO :NEW.account_id FROM dual;
 END;
-
+/
 
 CREATE TABLE customer_account ( 
     customer_id     NUMBER NOT NULL, 
@@ -137,6 +141,7 @@ CREATE OR REPLACE TRIGGER trg_card_id
     BEGIN
         SELECT seq_card_id.NEXTVAL INTO :NEW.card_id FROM dual;
 END;
+/
 
 CREATE TABLE loan (  
     loan_id          NUMBER NOT NULL,
@@ -161,7 +166,7 @@ CREATE OR REPLACE TRIGGER trg_loan_id
     BEGIN
         SELECT seq_loan_id.NEXTVAL INTO :NEW.loan_id FROM dual;
 END;
-
+/
 CREATE TABLE loan_payment ( 
     payment_id           NUMBER NOT NULL, 
     loan_id              NUMBER NOT NULL,  
@@ -190,6 +195,7 @@ CREATE OR REPLACE TRIGGER trg_payment_id
     BEGIN
         SELECT seq_payment_id.NEXTVAL INTO :NEW.payment_id FROM dual;
 END;
+/
 
 CREATE TABLE transactions (
     transaction_id      NUMBER NOT NULL, 
@@ -221,5 +227,6 @@ CREATE OR REPLACE TRIGGER trg_transaction_id
     BEGIN
         SELECT seq_transaction_id.NEXTVAL INTO :NEW.transaction_id FROM dual;
 END;
+/
 
 

@@ -39,6 +39,7 @@ CREATE OR REPLACE TRIGGER trg_account_key
     BEGIN
         SELECT seq_account_key.NEXTVAL INTO :NEW.account_key FROM dual;
 END;
+/
 
 CREATE TABLE dim_branch ( 
     branch_key  NUMBER        NOT NULL, 
@@ -60,6 +61,7 @@ CREATE OR REPLACE TRIGGER trg_branch_key
     BEGIN
         SELECT seq_branch_key.NEXTVAL INTO :NEW.branch_key FROM dual;
 END;
+/
 
 CREATE TABLE dim_customer ( 
     customer_key   NUMBER       NOT NULL,  
@@ -83,6 +85,7 @@ CREATE OR REPLACE TRIGGER trg_customer_key
     BEGIN
         SELECT seq_customer_key.NEXTVAL INTO :NEW.customer_key FROM dual;
 END;
+/
 
 CREATE TABLE fact_bank_activity ( 
     time_key            NUMBER(8)    NOT NULL, 
