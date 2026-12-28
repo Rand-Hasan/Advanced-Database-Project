@@ -69,9 +69,10 @@ INSERT INTO transactions (transaction_date, transaction_type, amount, descriptio
 SELECT SYSDATE - TRUNC(DBMS_RANDOM.VALUE(0, 700)),       
         t, ROUND(DBMS_RANDOM.VALUE(10, 2000), 2), 'Generated '||t, s,       
         CASE WHEN t = 'TRANSFER'       
-            THEN 1001 + MOD(s - 1001 + 1 + TRUNC(DBMS_RANDOM.VALUE(0, 299)), 300) END 
+            THEN 1601 + MOD(s - 1601 + 1 + TRUNC(DBMS_RANDOM.VALUE(0, 299)), 300) END 
         FROM  (SELECT ROWNUM rn,             
             CASE MOD(LEVEL,3) WHEN 0
                 THEN 'DEPOSIT' WHEN 1 THEN 'WITHDRAWAL' ELSE 'TRANSFER' END t,      
-            1001 + TRUNC(DBMS_RANDOM.VALUE(0, 300)) s       
+            1601 + TRUNC(DBMS_RANDOM.VALUE(0, 300)) s       
         FROM dual CONNECT BY LEVEL <= 1000);
+        

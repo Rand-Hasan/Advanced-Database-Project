@@ -124,3 +124,11 @@ CREATE TABLE fact_bank_activity (
             PARTITION p_2027_q4 VALUES LESS THAN (20280101),  
             PARTITION p_max     VALUES LESS THAN (MAXVALUE)
 );
+
+CREATE BITMAP INDEX bix_fba_branch   ON fact_bank_activity (branch_key)   LOCAL;
+CREATE BITMAP INDEX bix_fba_customer ON fact_bank_activity (customer_key) LOCAL;
+CREATE BITMAP INDEX bix_fba_account  ON fact_bank_activity (account_key)  LOCAL;
+CREATE BITMAP INDEX bix_fba_type     ON fact_bank_activity (activity_type) LOCAL;
+
+
+
